@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hiring Signals – Job Search</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Hiring Signals</h1>
+    <p class="subtitle">Find companies currently hiring for a role, powered by TheirStack.</p>
+
+    <form id="searchForm" class="search-form">
+      <div class="field">
+        <label for="jobTitle">Job Role *</label>
+        <input id="jobTitle" name="jobTitle" type="text" placeholder="e.g. Data Analyst, Software Engineer" required />
+      </div>
+
+      <div class="field">
+        <label for="experience">Experience</label>
+        <input id="experience" name="experience" type="text" placeholder="e.g. 3-5 years" />
+      </div>
+
+      <div class="field">
+        <label for="location">Location</label>
+        <input id="location" name="location" type="text" placeholder="e.g. Bangalore, Remote" />
+      </div>
+
+      <div class="field">
+        <label for="keywords">Keywords (comma separated)</label>
+        <input id="keywords" name="keywords" type="text" placeholder="e.g. python, analytics" />
+      </div>
+
+      <div class="field">
+        <label for="maxAge">Posted within (days)</label>
+        <input id="maxAge" name="maxAge" type="number" min="1" value="30" />
+      </div>
+
+      <button type="submit" id="searchBtn">Search Jobs</button>
+    </form>
+
+    <div id="status" class="status"></div>
+    <div id="results" class="results"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

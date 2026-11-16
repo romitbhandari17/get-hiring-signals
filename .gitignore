@@ -1,0 +1,21 @@
+backend/venv/
+backend/.env
+__pycache__/
+*.pyc
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# XML / misc build artifacts
+*.xml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

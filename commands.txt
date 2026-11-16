@@ -1,0 +1,20 @@
+# One-time setup (already done, but for reference)
+cd backend
+python3 -m venv venv
+./venv/bin/pip install -r requirements.txt
+# .env already created in backend/ with THEIRSTACK_API_KEY set
+
+# Run backend (serves API + frontend UI together on same port)
+cd backend
+./venv/bin/uvicorn main:app --reload --port 8000
+
+# Open the UI in your browser
+http://127.0.0.1:8000
+
+# Health check (no API credits used)
+curl http://127.0.0.1:8000/api/health
+
+# Example real search (THIS CONSUMES THEIRSTACK CREDITS)
+curl -X POST http://127.0.0.1:8000/api/jobs/search \
+  -H "Content-Type: application/json" \
+  -d '{"job_title":"Software Engineer","location":"Remote","posted_at_max_age_days":30}'
