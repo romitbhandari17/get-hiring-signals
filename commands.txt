@@ -1,3 +1,6 @@
+create a .env file in the backend/ directory with the following content:
+THEIRSTACK_API_KEY=your_theirstack_api_key_here
+
 # One-time setup (already done, but for reference)
 cd backend
 python3 -m venv venv
@@ -10,11 +13,3 @@ cd backend
 
 # Open the UI in your browser
 http://127.0.0.1:8000
-
-# Health check (no API credits used)
-curl http://127.0.0.1:8000/api/health
-
-# Example real search (THIS CONSUMES THEIRSTACK CREDITS)
-curl -X POST http://127.0.0.1:8000/api/jobs/search \
-  -H "Content-Type: application/json" \
-  -d '{"job_title":"Software Engineer","location":"Remote","posted_at_max_age_days":30}'
