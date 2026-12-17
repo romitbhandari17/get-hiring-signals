@@ -1,0 +1,81 @@
+Response Json:
+{
+  "data": [
+    {
+      "alexa_ranking": 1,
+      "annual_revenue_usd": 189000000,
+      "annual_revenue_usd_readable": "189M",
+      "apollo_id": "5b839bd0324d4445051f9a5a",
+      "city": "Mountain View",
+      "company_keywords": [
+        "search",
+        "advertising"
+      ],
+      "company_tags": [
+        "search",
+        "advertising"
+      ],
+      "country": "United States",
+      "country_code": "US",
+      "domain": "google.com",
+      "employee_count": 7543,
+      "employee_count_range": "1001-5000",
+      "founded_year": 2019,
+      "funding_stage": "series_b",
+      "has_blurred_data": false,
+      "id": "google",
+      "industry": "internet",
+      "industry_id": 4,
+      "investors": [
+        "Sequoia Capital"
+      ],
+      "is_recruiting_agency": false,
+      "jobs_found": [],
+      "keyword_slugs": [
+        "kafka",
+        "elasticsearch",
+        "lead-generation"
+      ],
+      "keywords_found": [],
+      "last_funding_round_amount_readable": "$1.2M",
+      "last_funding_round_date": "2020-01-01",
+      "linkedin_id": "1441",
+      "linkedin_url": "http://www.linkedin.com/company/google",
+      "logo": "https://example.com/logo.png",
+      "long_description": "Google is a California-based multinational technology company that offers internet-related services such as a search engine, online advertising and cloud computing.",
+      "name": "Google",
+      "num_buying_intent_topics": 1,
+      "num_jobs": 746,
+      "num_jobs_found": 23,
+      "num_jobs_last_30_days": 34,
+      "num_keywords": 4,
+      "num_technologies": 746,
+      "possible_domains": [
+        "google.com"
+      ],
+      "postal_code": "28040",
+      "publicly_traded_exchange": "NASDAQ",
+      "publicly_traded_symbol": "GOOG",
+      "seo_description": "Search the world's information, including webpages, images, videos and more.",
+      "technologies_found": [],
+      "technology_names": [
+        "Kafka",
+        "Elasticsearch"
+      ],
+      "technology_slugs": [
+        "kafka",
+        "elasticsearch"
+      ],
+      "total_funding_usd": 500000,
+      "url": "google.com",
+      "url_source": "linkedin",
+      "yc_batch": "W21"
+    }
+  ],
+  "metadata": {
+    "total_companies": 1045,
+    "total_results": 2034,
+    "truncated_companies": 0,
+    "truncated_results": 0
+  }
+}

@@ -14,6 +14,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from companies import router as companies_router
+
 load_dotenv()
 
 THEIRSTACK_API_URL = "https://api.theirstack.com/v1/jobs/search"
@@ -96,6 +98,9 @@ def search_jobs(payload: JobSearchRequest):
 @app.get("/api/health")
 def health():
     return {"status": "ok", "api_key_configured": bool(THEIRSTACK_API_KEY)}
+
+
+app.include_router(companies_router)
 
 
 # Serve the frontend as static files at the root.

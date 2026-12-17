@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hiring Signals – Cloud Buying Intent</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav"><a href="index.html">Job search</a><a href="companies.html" class="active">Cloud buying intent</a></nav>
+    <h1>Cloud Buying Intent</h1>
+    <p class="subtitle">European companies whose job posts point to a cloud project. <span id="balance"></span></p>
+
+    <form id="searchForm" class="search-form">
+      <div class="presets">
+        <button type="button" data-preset="default">Default: AWS, small firms (20–200)</button>
+        <button type="button" data-preset="full">Full market (50–5000)</button>
+      </div>
+
+      <fieldset id="countries"><legend>Countries</legend></fieldset>
+      <fieldset id="signals"><legend>Buying signals (a company matching any one is returned)</legend></fieldset>
+      <details class="keywords">
+        <summary>Choose keywords (all are used unless you untick some)</summary>
+        <div id="keywords"></div>
+      </details>
+
+      <div class="field">
+        <label for="minEmployees">Min employees</label>
+        <input id="minEmployees" type="number" min="1" required />
+      </div>
+      <div class="field">
+        <label for="maxEmployees">Max employees</label>
+        <input id="maxEmployees" type="number" min="1" required />
+      </div>
+      <div class="field">
+        <label for="recency">Signal seen within</label>
+        <select id="recency">
+          <option value="90">90 days</option>
+          <option value="180">6 months</option>
+          <option value="365">12 months</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="minJobs">Min job posts mentioning it</label>
+        <input id="minJobs" type="number" min="1" max="20" required />
+      </div>
+      <div class="field">
+        <label for="limit">Companies per signal (max 25)</label>
+        <input id="limit" type="number" min="1" max="25" required />
+      </div>
+
+      <fieldset>
+        <legend>Budget and quality</legend>
+        <label><input type="checkbox" id="excludeCompetitors" /> Exclude IT services, consultancies and recruiters</label>
+        <label><input type="checkbox" id="excludeSaved" /> Skip companies already saved (never pay twice)</label>
+        <label><input type="checkbox" id="smallestFirst" /> Smallest companies first</label>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="secondary" id="previewBtn">Preview request (free)</button>
+        <button type="button" class="secondary" id="countBtn">Count matches</button>
+        <button type="submit" id="searchBtn">Get companies</button>
+      </div>
+    </form>
+
+    <div id="status" class="status"></div>
+    <div class="toolbar">
+      <a href="#" id="showSaved">Show saved leads</a>
+      <a href="/api/companies/leads.csv">Download saved leads (CSV)</a>
+    </div>
+    <div id="results" class="results"></div>
+  </div>
+
+  <script src="companies.js"></script>
+</body>
+</html>

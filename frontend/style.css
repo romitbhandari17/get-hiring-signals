@@ -138,3 +138,60 @@ h1 {
 .job-card a:hover {
   text-decoration: underline;
 }
+
+/* Navigation and company search (companies.html) */
+.nav { display: flex; gap: 18px; margin-bottom: 24px; font-size: 14px; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a.active { color: var(--primary); font-weight: 600; }
+
+fieldset {
+  grid-column: 1 / -1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 14px;
+}
+legend { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+.field select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#searchForm .actions button { grid-column: auto; padding: 11px 16px; }
+#searchForm .actions button.secondary {
+  background: #fff;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+#searchForm .actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+.presets { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+#searchForm .presets button {
+  grid-column: auto;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.toolbar { display: flex; gap: 18px; margin-top: 20px; font-size: 14px; }
+.toolbar a { color: var(--primary); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; }
+.score { float: right; font-size: 13px; font-weight: 700; color: var(--muted); }
+.job-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; }
+pre { overflow: auto; font-size: 12px; background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; }
+
+.keywords { grid-column: 1 / -1; font-size: 14px; }
+.keywords summary { cursor: pointer; color: var(--primary); }
+.keywords fieldset { margin-top: 10px; }
+
+@media (max-width: 600px) { .search-form { grid-template-columns: 1fr; } }
