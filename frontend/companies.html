@@ -20,6 +20,7 @@
 
       <fieldset id="countries"><legend>Countries</legend></fieldset>
       <fieldset id="signals"><legend>Buying signals (a company matching any one is returned)</legend></fieldset>
+      <fieldset id="industries"><legend>Industries (used when "Non-IT industries only" is ticked)</legend></fieldset>
       <details class="keywords">
         <summary>Choose keywords (all are used unless you untick some)</summary>
         <div id="keywords"></div>
@@ -52,7 +53,8 @@
 
       <fieldset>
         <legend>Budget and quality</legend>
-        <label><input type="checkbox" id="excludeCompetitors" /> Exclude IT services, consultancies and recruiters</label>
+        <label><input type="checkbox" id="nonItOnly" /> Non-IT industries only (the industries ticked above)</label>
+        <label><input type="checkbox" id="excludeCompetitors" /> Exclude IT, software, cloud consultancies and recruiters</label>
         <label><input type="checkbox" id="excludeSaved" /> Skip companies already saved (never pay twice)</label>
         <label><input type="checkbox" id="smallestFirst" /> Smallest companies first</label>
       </fieldset>
@@ -67,7 +69,12 @@
     <div id="status" class="status"></div>
     <div class="toolbar">
       <a href="#" id="showSaved">Show saved leads</a>
-      <a href="/api/companies/leads.csv">Download saved leads (CSV)</a>
+      <a href="/api/companies/leads.csv?region=europe" id="csvLink">Download Europe leads (CSV)</a>
+      <label><input type="checkbox" id="hideVisited" /> Hide companies whose LinkedIn I visited</label>
+    </div>
+    <div class="tabs" id="regionTabs">
+      <button type="button" data-region="europe" class="active">Europe <span id="count-europe"></span></button>
+      <button type="button" data-region="india">India <span id="count-india"></span></button>
     </div>
     <div id="results" class="results"></div>
   </div>

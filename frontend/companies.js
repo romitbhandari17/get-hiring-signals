@@ -77,6 +77,8 @@ function readRequest() {
     min_jobs: Number($("minJobs").value),
     limit_per_signal: Number($("limit").value),
     exclude_competitors: $("excludeCompetitors").checked,
+    non_it_only: $("nonItOnly").checked,
+    industries: checked("industries"),
     exclude_saved: $("excludeSaved").checked,
     smallest_first: $("smallestFirst").checked,
   };
@@ -89,6 +91,7 @@ function fill(values) {
   $("minJobs").value = values.min_jobs;
   $("limit").value = values.limit_per_signal;
   $("excludeCompetitors").checked = values.exclude_competitors;
+  $("nonItOnly").checked = values.non_it_only;
   $("excludeSaved").checked = values.exclude_saved;
   $("smallestFirst").checked = values.smallest_first;
   updateCost();
@@ -111,9 +114,51 @@ async function loadBalance() {
   }
 }
 
+let shown = [];
+let region = "europe";
+
+const regionOf = (c) => (c.country_code === "IN" ? "india" : "europe");
+
+function showRegion(name) {
+  region = name;
+  document.querySelectorAll("#regionTabs button").forEach((b) =>
+    b.classList.toggle("active", b.dataset.region === region));
+  $("csvLink").href = `/api/companies/leads.csv?region=${region}`;
+  $("csvLink").textContent = `Download ${region === "india" ? "India" : "Europe"} leads (CSV)`;
+  renderCompanies();
+}
+
+async function setVisited(c, visited, badge, toggle) {
+  const res = await fetch(`/api/companies/leads/${encodeURIComponent(c.id)}/visit`, { method: visited ? "POST" : "DELETE" });
+  if (!res.ok) return;
+  c.linkedin_visited = (await res.json()).linkedin_visited;
+  showVisited(c, badge, toggle);
+}
+
+function showVisited(c, badge, toggle) {
+  badge.textContent = c.linkedin_visited ? `✓ LinkedIn visited ${c.linkedin_visited.slice(0, 10)}` : "";
+  badge.hidden = !c.linkedin_visited;
+  toggle.textContent = c.linkedin_visited ? "Mark not visited" : "Mark visited";
+  badge.closest(".job-card").classList.toggle("visited", Boolean(c.linkedin_visited));
+}
+
 function renderCompanies(companies) {
+  if (companies) {
+    shown = companies;
+    // Open the tab that has the results if the current one is empty.
+    const has = (r) => shown.some((c) => regionOf(c) === r);
+    if (!has(region) && has(region === "europe" ? "india" : "europe")) {
+      region = region === "europe" ? "india" : "europe";
+      showRegion(region);
+      return;
+    }
+  }
   resultsEl.innerHTML = "";
-  companies.forEach((c) => {
+  ["europe", "india"].forEach((r) => {
+    $(`count-${r}`).textContent = `(${shown.filter((c) => regionOf(c) === r).length})`;
+  });
+  const hide = $("hideVisited").checked;
+  shown.filter((c) => regionOf(c) === region && !(hide && c.linkedin_visited)).forEach((c) => {
     const card = el("div", null, "job-card");
     card.appendChild(el("span", `Score ${c.score}`, "score"));
     card.appendChild(el("h3", c.name || c.domain || "Unknown company"));
@@ -143,9 +188,24 @@ function renderCompanies(companies) {
       card.appendChild(list);
     }
 
-    [link("Website →", c.domain), link("LinkedIn →", c.linkedin_url)]
+    const badge = el("span", null, "visited-badge");
+    const toggle = el("button", null, "link-button");
+    toggle.type = "button";
+    toggle.addEventListener("click", () => setVisited(c, !c.linkedin_visited, badge, toggle));
+
+    // Opening the LinkedIn page (click, middle-click or ctrl/cmd-click) marks it visited.
+    const linkedin = link("LinkedIn →", c.linkedin_url);
+    if (linkedin) {
+      const mark = () => { if (!c.linkedin_visited) setVisited(c, true, badge, toggle); };
+      linkedin.addEventListener("click", mark);
+      linkedin.addEventListener("auxclick", mark);
+    }
+
+    [link("Website →", c.domain), linkedin]
       .filter(Boolean)
       .forEach((a) => card.append(a, " "));
+    card.append(toggle, " ", badge);
+    showVisited(c, badge, toggle);
     resultsEl.appendChild(card);
   });
 }
@@ -212,16 +272,31 @@ document.querySelectorAll("[data-preset]").forEach((button) => {
 });
 
 form.addEventListener("input", updateCost);
+document.querySelectorAll("#regionTabs button").forEach((b) =>
+  b.addEventListener("click", () => showRegion(b.dataset.region)));
+$("hideVisited").addEventListener("change", () => renderCompanies());
 
 (async () => {
   try {
     options = await api("options");
     checkboxes("countries", options.countries, options.defaults.countries);
     checkboxes("signals", options.signals, options.defaults.signals);
+    checkboxes("industries", options.industries, options.defaults.industries);
     keywordBoxes();
     fill(options.defaults);
     loadBalance();
   } catch (err) {
     setStatus(`Could not load the form: ${err.message}`, true);
+    return;
+  }
+  // Show saved leads straight away so the visited flags are visible.
+  try {
+    const { companies } = await api("leads");
+    if (companies.length) {
+      renderCompanies(companies);
+      setStatus(`${companies.length} saved companies.`);
+    }
+  } catch (err) {
+    setStatus(`Could not load saved leads: ${err.message}`, true);
   }
 })();

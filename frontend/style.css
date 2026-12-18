@@ -195,3 +195,12 @@ pre { overflow: auto; font-size: 12px; background: #0f172a; color: #e2e8f0; padd
 .keywords fieldset { margin-top: 10px; }
 
 @media (max-width: 600px) { .search-form { grid-template-columns: 1fr; } }
+
+.job-card.visited { border-left: 4px solid #16a34a; background: #f0fdf4; }
+.visited-badge { font-size: 12px; font-weight: 600; color: #15803d; margin-left: 4px; }
+.link-button { font-size: 12px; padding: 2px 8px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; color: #374151; cursor: pointer; }
+.toolbar label { font-size: 13px; margin-left: 12px; }
+
+.tabs { display: flex; gap: 6px; margin-top: 16px; border-bottom: 1px solid var(--border); }
+.tabs button { background: none; border: none; border-bottom: 3px solid transparent; padding: 8px 14px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.tabs button.active { color: var(--primary); border-bottom-color: var(--primary); }
