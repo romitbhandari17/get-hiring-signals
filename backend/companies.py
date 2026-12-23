@@ -454,7 +454,8 @@ def _to_csv(leads) -> str:
     writer.writerow(["score", "name", "domain", "country", "city", "industry", "employees",
                      "signals", "evidence", "job_posts", "linkedin_url", "linkedin_visited", "found_on"])
     visits = _load_visits()
-    for lead in _ranked(leads):
+    # Newest fetch first, then by score (the sort is stable).
+    for lead in sorted(_ranked(leads), key=lambda x: x["found_on"], reverse=True):
         evidence = sorted({e["name"] for items in lead["signals"].values() for e in items})
         row = [
             lead["score"], lead["name"], lead["domain"], lead["country"], lead["city"],
@@ -553,7 +554,7 @@ def leads():
     return {"companies": _with_visits(_ranked(_load_leads().values()))}
 
 
-@router.post("/leads/{company_id}/visit")
+@router.post("/leads/{company_id:path}/visit")
 def mark_visited(company_id: str):
     """Record that you opened this company's LinkedIn page. Free."""
     with _lock:
@@ -565,7 +566,7 @@ def mark_visited(company_id: str):
     return {"linkedin_visited": visits[company_id]}
 
 
-@router.delete("/leads/{company_id}/visit")
+@router.delete("/leads/{company_id:path}/visit")
 def unmark_visited(company_id: str):
     """Clear the visited flag. Free."""
     with _lock:

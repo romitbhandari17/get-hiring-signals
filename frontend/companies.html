@@ -70,6 +70,17 @@
     <div class="toolbar">
       <a href="#" id="showSaved">Show saved leads</a>
       <a href="/api/companies/leads.csv?region=europe" id="csvLink">Download Europe leads (CSV)</a>
+      <label>Sort by
+        <select id="sortBy">
+          <option value="score">Score (highest first)</option>
+          <option value="newest">Date fetched (newest first)</option>
+          <option value="oldest">Date fetched (oldest first)</option>
+          <option value="smallest">Employees (fewest first)</option>
+          <option value="largest">Employees (most first)</option>
+          <option value="name">Name (A to Z)</option>
+          <option value="country">Country (A to Z)</option>
+        </select>
+      </label>
       <label><input type="checkbox" id="hideVisited" /> Hide companies whose LinkedIn I visited</label>
     </div>
     <div class="tabs" id="regionTabs">

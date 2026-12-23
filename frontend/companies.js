@@ -142,6 +142,18 @@ function showVisited(c, badge, toggle) {
   badge.closest(".job-card").classList.toggle("visited", Boolean(c.linkedin_visited));
 }
 
+// Ties are broken by score.
+const text = (a, b) => (a || "").localeCompare(b || "");
+const SORTS = {
+  score: () => 0,
+  newest: (a, b) => text(b.found_on, a.found_on),
+  oldest: (a, b) => text(a.found_on, b.found_on),
+  smallest: (a, b) => (a.employee_count || Infinity) - (b.employee_count || Infinity),
+  largest: (a, b) => (b.employee_count || 0) - (a.employee_count || 0),
+  name: (a, b) => text(a.name, b.name),
+  country: (a, b) => text(a.country, b.country),
+};
+
 function renderCompanies(companies) {
   if (companies) {
     shown = companies;
@@ -158,12 +170,14 @@ function renderCompanies(companies) {
     $(`count-${r}`).textContent = `(${shown.filter((c) => regionOf(c) === r).length})`;
   });
   const hide = $("hideVisited").checked;
-  shown.filter((c) => regionOf(c) === region && !(hide && c.linkedin_visited)).forEach((c) => {
+  const order = SORTS[$("sortBy").value];
+  const visible = shown.filter((c) => regionOf(c) === region && !(hide && c.linkedin_visited));
+  visible.sort((a, b) => order(a, b) || b.score - a.score).forEach((c) => {
     const card = el("div", null, "job-card");
     card.appendChild(el("span", `Score ${c.score}`, "score"));
     card.appendChild(el("h3", c.name || c.domain || "Unknown company"));
     card.appendChild(el("div", [c.industry, c.employee_count && `${c.employee_count} employees`,
-      [c.city, c.country].filter(Boolean).join(", ")].filter(Boolean).join(" · "), "meta"));
+      [c.city, c.country].filter(Boolean).join(", "), c.found_on && `fetched ${c.found_on}`].filter(Boolean).join(" · "), "meta"));
 
     Object.entries(c.signals).forEach(([key, evidence]) => {
       const tags = el("div", null, "tags");
@@ -275,6 +289,7 @@ form.addEventListener("input", updateCost);
 document.querySelectorAll("#regionTabs button").forEach((b) =>
   b.addEventListener("click", () => showRegion(b.dataset.region)));
 $("hideVisited").addEventListener("change", () => renderCompanies());
+$("sortBy").addEventListener("change", () => renderCompanies());
 
 (async () => {
   try {
